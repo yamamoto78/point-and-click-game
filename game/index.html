@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Lighthouse Keeper's Last Night — a point and click tale</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An original point and click adventure: relight the lighthouse lamp before the storm hits.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="720" aria-label="The cliff-top lighthouse at dusk"></canvas>
+
+  <div id="tooltip" hidden></div>
+
+  <div id="dialogue" hidden>
+    <div id="speaker"></div>
+    <div id="line"></div>
+    <div id="dlgHint">Click or press Enter to continue &middot; Esc to close</div>
+  </div>
+
+  <div id="title">
+    <p class="kicker">A point and click tale</p>
+    <h1>The Lighthouse<br>Keeper&rsquo;s Last Night</h1>
+    <p class="tagline">The storm is coming and the lamp is dark.<br>
+    Find the brass key, open the sea-chest, and light the lamp before the night swallows the sea.</p>
+    <button id="begin" type="button">Begin the night</button>
+    <p class="controls">Mouse to walk &amp; use &middot; Tab cycles hotspots &middot; Enter uses &middot; Esc closes dialogue</p>
+  </div>
+
+  <div id="ending" hidden>
+    <p class="kicker">The light is lit</p>
+    <h2>She burns again.</h2>
+    <p class="tagline">The beam turns over the black water, and somewhere out there a ship turns toward home.<br>
+    Mara did it — with a key, a chest, and an old keeper who remembered everything.</p>
+    <p id="endStats"></p>
+    <button id="again" type="button">Play again</button>
+  </div>
+
+  <div id="toast" hidden></div>
+  <div id="inventory" aria-label="Inventory"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

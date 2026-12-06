@@ -1,0 +1,203 @@
+/* style.css — the game's chrome: dusk palette, warm parchment panels, clear type. */
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #141428;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  max-width: 100vw;
+  margin: 0 auto;
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  max-width: 100vw;
+  height: auto;
+}
+
+#tooltip {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  background: rgba(20, 20, 40, 0.9);
+  color: #ffe9a8;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 233, 168, 0.5);
+  white-space: nowrap;
+}
+
+#dialogue {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  width: 860px;
+  max-width: 92%;
+  background: rgba(24, 22, 44, 0.92);
+  border: 1px solid #d8b25e;
+  border-radius: 10px;
+  padding: 14px 20px 10px;
+  color: #f2e6cf;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+#speaker {
+  color: #ffca6a;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+#line {
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 56px;
+}
+
+#dlgHint {
+  text-align: right;
+  font-size: 12px;
+  color: rgba(242, 230, 207, 0.6);
+  margin-top: 4px;
+}
+
+#title, #ending {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(20, 20, 48, 0.55), rgba(20, 20, 48, 0.78));
+  color: #f2e6cf;
+  z-index: 25;
+  padding: 40px;
+}
+
+.kicker {
+  color: #ffca6a;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+#title h1, #ending h2 {
+  font-size: 58px;
+  line-height: 1.08;
+  margin: 0 0 18px;
+  font-weight: normal;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.7);
+}
+
+.tagline {
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgba(242, 230, 207, 0.92);
+  margin: 0 0 26px;
+  max-width: 640px;
+}
+
+#begin, #again {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  background: #b8442e;
+  color: #fff3d6;
+  border: 1px solid #ffca6a;
+  border-radius: 8px;
+  padding: 13px 34px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+#begin:hover, #again:hover { background: #cf5238; }
+#begin:focus-visible, #again:focus-visible { outline: 3px solid #ffe9a8; outline-offset: 3px; }
+
+.controls {
+  margin-top: 22px;
+  font-size: 14px;
+  color: rgba(242, 230, 207, 0.65);
+}
+
+#endStats {
+  font-size: 15px;
+  color: rgba(242, 230, 207, 0.75);
+  margin: 0 0 24px;
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 40, 0.9);
+  color: #ffe9a8;
+  border: 1px solid rgba(255, 233, 168, 0.5);
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-size: 15px;
+  z-index: 18;
+  white-space: nowrap;
+}
+
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 80px;
+  padding: 0 18px;
+  background: #241f38;
+  border-top: 2px solid #d8b25e;
+}
+
+.invLabel {
+  color: #ffca6a;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  min-width: 132px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(242, 230, 207, 0.35);
+  border-radius: 8px;
+  color: rgba(242, 230, 207, 0.4);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.slot svg { width: 34px; height: 34px; flex: none; opacity: 0.25; }
+.slot.owned { border-style: solid; border-color: #d8b25e; color: #f2e6cf; background: rgba(216, 178, 94, 0.12); }
+.slot.owned svg { opacity: 1; }
+.slot.selected { outline: 3px solid #ffe9a8; outline-offset: 2px; background: rgba(255, 233, 168, 0.2); }
+
+.invHint {
+  margin-left: auto;
+  font-size: 13px;
+  color: rgba(242, 230, 207, 0.55);
+}
